@@ -62,7 +62,7 @@ export function registerTools(server: ToolServer, { apiKey, baseUrl = DEFAULT_BA
     'Search and filter exercises from the Your Move exercise database (2,005+ exercises with HD videos). Filter by muscle group, equipment, difficulty, exercise type, or search by name. Note: most exercise videos are PORTRAIT (vertical, ~9:16), shot for mobile - build any video UI as a portrait player (aspect-ratio 9/16, object-fit cover), not landscape. Each video carries an "orientation" field.',
     {
       muscleGroup: z.enum(['chest', 'back', 'shoulders', 'biceps', 'triceps', 'forearms', 'quads', 'hamstrings', 'glutes', 'calves', 'core', 'full_body']).optional().describe('Filter by target muscle group'),
-      equipment: z.enum(['machine', 'barbell', 'dumbbell', 'kettlebell', 'bodyweight', 'cable']).optional().describe('Filter by equipment type'),
+      equipment: z.enum(['bodyweight', 'dumbbell', 'cable', 'mat', 'machine', 'barbell', 'kettlebell', 'band', 'plate', 'chair', 'wall', 'treadmill', 'smith-machine', 'box', 'bosu', 'foam-roller', 'rings', 'bench', 'stationary-bike', 'stability-ball', 'landmine', 'medicine-ball', 'pull-up-bar', 'dip-bar', 'rowing-machine', 'suspension-trainer', 'weighted-vest', 'mini-band', 'push-up-handles', 'battle-rope', 'air-bike', 'trap-bar', 'ab-wheel', 'block', 'cone', 'towel', 'step']).optional().describe('Filter by equipment type'),
       difficulty: z.enum(['beginner', 'intermediate', 'advanced']).optional().describe('Filter by difficulty level'),
       exerciseType: z.enum(['strength', 'yoga', 'stretching', 'cardio', 'plyometric', 'calisthenics', 'warmup', 'cooldown', 'balance', 'mobility', 'isometric', 'rehabilitation', 'functional', 'core', 'hiit']).optional().describe('Filter by exercise type'),
       search: z.string().optional().describe('Search exercises by name'),
@@ -122,7 +122,7 @@ export function registerTools(server: ToolServer, { apiKey, baseUrl = DEFAULT_BA
     'Generate a structured workout with specific exercises, sets, reps, and rest times for a target muscle group.',
     {
       muscleGroup: z.enum(['chest', 'back', 'shoulders', 'biceps', 'triceps', 'quads', 'hamstrings', 'glutes', 'core']).describe('Target muscle group'),
-      equipment: z.enum(['machine', 'barbell', 'dumbbell', 'kettlebell', 'bodyweight', 'cable']).optional().describe('Limit to specific equipment'),
+      equipment: z.enum(['bodyweight', 'dumbbell', 'cable', 'mat', 'machine', 'barbell', 'kettlebell', 'band', 'plate', 'chair', 'wall', 'treadmill', 'smith-machine', 'box', 'bosu', 'foam-roller', 'rings', 'bench', 'stationary-bike', 'stability-ball', 'landmine', 'medicine-ball', 'pull-up-bar', 'dip-bar', 'rowing-machine', 'suspension-trainer', 'weighted-vest', 'mini-band', 'push-up-handles', 'battle-rope', 'air-bike', 'trap-bar', 'ab-wheel', 'block', 'cone', 'towel', 'step']).optional().describe('Limit to specific equipment'),
       difficulty: z.enum(['beginner', 'intermediate', 'advanced']).optional().describe('Difficulty level (default: intermediate)'),
       exerciseCount: z.number().min(3).max(12).optional().describe('Number of exercises (default: 6)'),
     },
@@ -149,7 +149,7 @@ export function registerTools(server: ToolServer, { apiKey, baseUrl = DEFAULT_BA
       goal: z.enum(['muscle_building', 'weight_loss', 'strength', 'endurance']).optional().describe('Training goal (default: muscle_building)'),
       daysPerWeek: z.number().min(3).max(6).optional().describe('Training days per week (default: 4)'),
       weeks: z.enum(['4', '8', '12']).optional().describe('Program duration in weeks (default: 4)'),
-      equipment: z.enum(['machine', 'barbell', 'dumbbell', 'kettlebell', 'bodyweight', 'cable']).optional().describe('Limit to specific equipment'),
+      equipment: z.enum(['bodyweight', 'dumbbell', 'cable', 'mat', 'machine', 'barbell', 'kettlebell', 'band', 'plate', 'chair', 'wall', 'treadmill', 'smith-machine', 'box', 'bosu', 'foam-roller', 'rings', 'bench', 'stationary-bike', 'stability-ball', 'landmine', 'medicine-ball', 'pull-up-bar', 'dip-bar', 'rowing-machine', 'suspension-trainer', 'weighted-vest', 'mini-band', 'push-up-handles', 'battle-rope', 'air-bike', 'trap-bar', 'ab-wheel', 'block', 'cone', 'towel', 'step']).optional().describe('Limit to specific equipment'),
     },
     { title: 'Generate training program', readOnlyHint: true, destructiveHint: false, idempotentHint: false, openWorldHint: false },
     async (params) => {
@@ -306,8 +306,8 @@ export function registerTools(server: ToolServer, { apiKey, baseUrl = DEFAULT_BA
     'Search recipes by name, meal type, diet, cuisine, and nutritional filters.',
     {
       q: z.string().optional().describe('Search recipes by title'),
-      mealType: z.enum(['breakfast', 'lunch', 'dinner', 'snack', 'pre_workout', 'post_workout']).optional().describe('Filter by meal type'),
-      diet: z.enum(['high_protein', 'low_carb', 'vegetarian', 'vegan', 'keto', 'gluten_free', 'dairy_free', 'paleo', 'mediterranean']).optional().describe('Filter by diet tag'),
+      mealType: z.enum(['breakfast', 'lunch', 'dinner', 'snack', 'drink', 'pre_workout', 'post_workout']).optional().describe('Filter by meal type'),
+      diet: z.enum(['high_protein', 'low_carb', 'vegetarian', 'vegan', 'keto', 'paleo', 'mediterranean']).optional().describe('Filter by diet tag'),
       cuisine: z.string().optional().describe('Filter by cuisine type'),
       maxCalories: z.number().optional().describe('Maximum calories per serving'),
       minProtein: z.number().optional().describe('Minimum protein per serving (grams)'),
